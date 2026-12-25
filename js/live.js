@@ -173,7 +173,7 @@ function liveGoalFx(mine, name){
     for(let i = 0; i < 46; i++) LV.conf.push({x:.5 + (Math.random() - .5) * .3, y:.42, vx:(Math.random() - .5) * 1.3, vy:-.5 - Math.random() * .9, r:Math.random() * 6, c:cols[i % 5], l:1.3 + Math.random() * .6});
   }
   const sc = document.getElementById(mine ? 'mMe' : 'mOp');
-  if(sc){ sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop'); }
+  if(sc){ sc.classList.remove('scpop'); void sc.offsetWidth; sc.classList.add('scpop'); }
   LSnd.play(mine ? 'goal' : 'concede'); if(mine) liveBuzz(40);
 }
 function liveFly(x, y, d, z){ LV.fly = {x0:LV.ball.x, y0:LV.ball.y, x, y, d:Math.max(.05, d), t:0, z:z || 0}; LV.hold = null; }
@@ -185,6 +185,7 @@ function liveMoment(M, kind){
   const myC = (M.t.cond || 0) * 2.2, opC = (M.opp.cond || 0) * 2.2;
   const diff = clamp(me ? (M.t.att + myC) - (M.opp.def + opC) : (M.t.def + myC) - (M.opp.att + opC), -14, 14);
   const name = attackerName(M, me ? 'me' : 'op');
+  LV.conf = []; LV.flash = null;
   LV.mo = {M, kind, diff, name, t:0, st:me ? 'aim' : 'wait', k:0, kx:0, dir:Math.random() < .5 ? -1 : 1, ph:Math.random() * 6.28,
     go:.9 + Math.random() * .9, fly:clamp(.74 + diff * .013, .56, .92), tap:null, res:null, spot:null,
     from:(Math.random() - .5) * .5};

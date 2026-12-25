@@ -603,7 +603,7 @@ h3.sub{font-size:13px;font-weight:900;letter-spacing:-.02em}
 .lvbar{display:flex;gap:5px;margin-top:6px}
 .lvbar button{flex:1 1 0;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--sub);white-space:nowrap}
 .lvbar button.on{color:var(--lime);border-color:#3d6a3a}
-.sc b.pop{animation:scpop .5s cubic-bezier(.2,1.6,.4,1)}
+.sc b.scpop{animation:scpop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes scpop{0%{transform:scale(1.9);color:var(--lime)}100%{transform:none}}
 .lvsum{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
 .lvsum div{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
@@ -5236,7 +5236,7 @@ if(window.visualViewport){
 <script src="tournaments/nat-2627.js?v=2"></script>
 <script src="tournaments/nat-legend.js?v=2"></script>
 <script src="tournaments/league-2627.js?v=2"></script>
-<script src="js/live.js?v=2"></script>
+<script src="js/live.js?v=3"></script>
 <script src="js/boot.js?v=2"></script>
 <!-- TW HUB에서 열었을 때: 허브로 돌아가는 닫기 버튼 (?from=tw-hub) -->
 <style>.twhub-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:2147483647;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(15,17,21,.74);color:#fff;font:700 17px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.35)}.twhub-back:focus-visible{outline:3px solid #ff6a2c;outline-offset:3px}.twhub-back:active{transform:scale(.94)}</style>
