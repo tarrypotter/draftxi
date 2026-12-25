@@ -587,6 +587,7 @@ function renderTourResult(k, M){
         <div><span>획득 코인</span><b class="up">+${fmt(M.coins)}</b>${M.burn ? `<small>🔥 버닝 1.5배 +${fmt(M.burnBonus || 0)}</small>` : ''}</div>
         <div><span>${champ ? '우승 트로피' : win ? '다음 라운드' : '보유 코인'}</span><b>${champ ? tCups(k).length + '<small>개</small>' : win && nxt ? esc(nxt.sn || nxt.n) : fmt(S.coins)}</b></div>
       </div>
+      ${typeof liveHandLine === 'function' ? liveHandLine(M) : ''}
       <div class="rh"><span>득점 타임라인</span><span>점유 ${M.poss}% · 슈팅 ${M.shotsMe}-${M.shotsOp}</span></div>
       ${goalsCard(M)}
       <div class="rh"><span>오늘의 MVP</span><span>${esc(tacTag(M.tac))}</span></div>

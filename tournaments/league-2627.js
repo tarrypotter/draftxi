@@ -700,6 +700,7 @@ function renderLeagueResult(M){
           <button class="btn dark sm" style="flex:1" data-act="go-stadium">경기장으로</button>
         </div>
       </div>
+      ${typeof liveHandLine === 'function' ? liveHandLine(M) : ''}
       <div class="rh"><span>득점 타임라인</span><span>점유 ${M.poss}% · 슈팅 ${M.shotsMe}-${M.shotsOp}</span></div>
       ${goalsCard(M)}
       <div class="rh"><span>오늘의 MVP</span><span>${esc(tacTag(M.tac))}</span></div>
