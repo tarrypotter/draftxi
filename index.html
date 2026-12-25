@@ -2748,8 +2748,8 @@ function attackerName(M, side){
     const e = squadEntries();
     const pool = [];
     e.forEach(x => {
-      const base = x.role === 'FW' ? 5 : grp(x.role) === 'MF' ? 3 : grp(x.role) === 'DF' ? 1 : 0;
-      const n = Math.max(0, base + (x.c || 0));
+      const base = grp(x.role) === 'FW' ? 5 : grp(x.role) === 'MF' ? 3 : grp(x.role) === 'DF' ? 1 : 0;
+      const n = base ? Math.max(0, base + (x.c || 0)) : 0;
       for(let k=0;k<n;k++) pool.push(x);
     });
     const c = pool.length ? pick(pool) : e[0];
