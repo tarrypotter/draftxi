@@ -266,7 +266,7 @@ function runHTML(){
       <button class="btn primary wide big" data-act="run-play">경기 시작</button>`;
   return `<div class="between"><h2 class="title">연승 도전 <em>${R.n}연승</em></h2><div class="pot"><small>상금</small><b>${fmt(R.pot)}</b></div></div>
     ${runPathHTML(R)}
-    <div class="duo"><div class="ca">
+    <div class="duo runduo"><div class="ca">
       <div class="pitch runpitch"><div class="pl-line"></div><div class="pl-circ"></div><div class="pl-box t"></div><div class="pl-box b"></div><div class="pl-arc"></div>${dots}</div>
       <div class="tags">${adds}${t.chemi.add ? `<span class="tag lime">${esc(t.chemi.club)} ${t.chemi.n}명 +${t.chemi.add}</span>` : ''}${R.dr ? '<span class="tag amber">한 번 더 비기면 끝</span>' : ''}</div>
     </div><div class="cb stack">${body}
