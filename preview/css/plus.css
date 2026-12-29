@@ -149,3 +149,4 @@ b.up,b.dn{height:auto;min-width:0;padding:0;background:none;border:0;display:blo
 @media (max-width:359px){.pick{gap:8px;padding:8px 10px 8px 6px}.season{display:none}.dacts .chip{padding:0 8px;font-size:12.5px}}
 @media (max-width:639px){.runduo{display:flex;flex-direction:column}.runduo>.cb{order:-1}.runduo>.ca{margin-top:14px}.runpitch{height:300px}}
 @media (min-width:640px) and (max-height:520px){.mt .lvp{width:min(100%,calc((var(--app-h,100vh) - 172px)*1.56));margin:4px auto 0}.mt .board{padding:8px 10px}.mt .sc b{font-size:28px}.mt .tm .o{display:none}.runpitch{height:calc(var(--app-h,100vh) - 170px);min-height:230px}}
+body{word-break:keep-all;overflow-wrap:anywhere}
