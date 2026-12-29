@@ -181,15 +181,18 @@ function liveFly(x, y, d, z){ LV.fly = {x0:LV.ball.x, y0:LV.ball.y, x, y, d:Math
 /* ---------- 결정적 순간 ---------- */
 function liveMoment(M, kind){
   clearInterval(M.timer); M.timer = null;
+  /* 둘이서: 2P의 찬스는 2P가 직접 찬다 */
+  const p2 = M.mode === 'duo' && kind === 'def';
   const me = kind === 'atk';
+  if(p2) kind = 'atk';
   const myC = (M.t.cond || 0) * 2.2, opC = (M.opp.cond || 0) * 2.2;
   const diff = clamp(me ? (M.t.att + myC) - (M.opp.def + opC) : (M.t.def + myC) - (M.opp.att + opC), -14, 14);
   const name = attackerName(M, me ? 'me' : 'op');
   LV.conf = []; LV.flash = null;
-  LV.mo = {M, kind, diff, name, t:0, st:me ? 'aim' : 'wait', k:0, kx:0, dir:Math.random() < .5 ? -1 : 1, ph:Math.random() * 6.28,
+  LV.mo = {M, kind, p2, diff:p2 ? -diff : diff, name, t:0, st:kind === 'atk' ? 'aim' : 'wait', k:0, kx:0, dir:Math.random() < .5 ? -1 : 1, ph:Math.random() * 6.28,
     go:.9 + Math.random() * .9, fly:clamp(.74 + diff * .013, .56, .92), tap:null, res:null, spot:null,
     from:(Math.random() - .5) * .5};
-  if(!me){
+  if(kind === 'def'){
     const r = Math.random();
     LV.mo.spot = {x:(Math.random() < .5 ? -1 : 1) * (.25 + r * .62), y:.2 + Math.random() * .62};
   }
@@ -257,12 +260,12 @@ function liveMoEnd(silent){
   const mo = LV.mo; if(!mo) return;
   LV.mo = null;
   const M = mo.M; if(U.match !== M || M.over) return;
-  const mine = mo.kind === 'atk', p = mo.name, mm = M.min + "'", L = liveSet(), H = M.hand;
+  const mine = mo.kind === 'atk' && !mo.p2, duo = M.mode === 'duo', p = mo.name, mm = M.min + "'", L = liveSet(), H = M.hand;
   const mate = mateName(M, mine ? 'me' : 'op', p);
   M.poss = clamp(M.poss + (mine ? 2 : -2), 20, 80);
-  if(mine){ M.shotsMe++; H.s++; L.shots++; } else { M.shotsOp++; H.f++; L.faced++; }
+  if(mine){ M.shotsMe++; H.s++; if(!duo) L.shots++; } else { M.shotsOp++; H.f++; if(!duo) L.faced++; }
   if(mo.res === 'goal'){
-    if(mine){ M.me++; H.g++; questAdd('hgoal', 1); L.goals++; L.best = Math.max(L.best, H.g); } else M.op++;
+    if(mine){ M.me++; H.g++; if(!duo){ questAdd('hgoal', 1); L.goals++; L.best = Math.max(L.best, H.g); } } else M.op++;
     (M.goals = M.goals || []).push({mm, min:M.min, side:mine ? 'me' : 'op', name:p, hand:mine});
     const low = mo.spot.y < .34, wide = Math.abs(mo.spot.x) > .62;
     const how = wide ? (low ? '구석으로 깔아 찹니다' : '골문 상단 구석에 꽂습니다') : low ? '낮게 깔아 골문을 엽니다' : '과감하게 한가운데로 찔러 넣습니다';
@@ -270,7 +273,7 @@ function liveMoEnd(silent){
       text:(mate ? mate + '의 패스, ' : '') + p + ', ' + how + (mine ? '!' : '. 실점합니다.')});
     if(!silent) liveGoalFx(mine, p), LV.shake = 0;
   } else {
-    if(!mine && mo.res === 'save'){ H.sv++; L.saves++; questAdd('hsave', 1); }
+    if(!mine && !duo && mo.res === 'save'){ H.sv++; L.saves++; questAdd('hsave', 1); }
     pushEvent({type:'shot', side:mine ? 'me' : 'op', mm, cls:!mine && mo.res === 'save' ? 'big' : '', text:
       mo.res === 'save' ? (mine ? p + '의 결정적인 슛, 골키퍼가 막아 냅니다.' : p + '의 결정적인 슛을 골키퍼가 몸을 던져 막아 냅니다!')
       : mo.res === 'post' ? p + '의 슛이 골대를 때립니다!' : p + '의 슛, 골문을 벗어납니다.'});
@@ -466,7 +469,7 @@ function drawGoal(g, w, h, dt){
     cap(t, h * .115, h * .13 * (1 + .4 * Math.max(0, 1 - mo.k * 6)), good ? LV_ME : LV_OP);
     if(good && !mo.cf){ mo.cf = 1; if(!LIVE_REDUCE) for(let i = 0; i < 34; i++) LV.conf.push({x:.5 + (Math.random() - .5) * .5, y:.3, vx:(Math.random() - .5), vy:-.4 - Math.random() * .7, r:i, c:['#cdf95f','#ffb43a','#7fe3ff','#fff'][i % 4], l:1.2}); }
   } else {
-    cap((mine ? '찬스! ' : '위기! ') + mo.name, h * .085, h * .078, mine ? LV_ME : LV_OP);
+    cap((mo.M.mode === 'duo' ? (mo.p2 ? '2P 찬스! ' : '1P 찬스! ') : mine ? '찬스! ' : '위기! ') + mo.name, h * .085, h * .078, mine && !mo.p2 ? LV_ME : LV_OP);
     if(mo.st === 'aim' || mo.st === 'wait') cap(mine ? '원이 작아질 때 골대를 누르세요' : '공이 오는 곳을 누르세요', h * .175, h * .056, '#e9f6ee');
     if(mine && mo.st === 'aim'){ g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(w * .3, h * .225, w * .4, 3); g.fillStyle = LV_ME; g.fillRect(w * .3, h * .225, w * .4 * clamp(1 - mo.t / 7, 0, 1), 3); }
   }
@@ -488,7 +491,7 @@ function drawKeeper(g, b, x, y, lean, col){
 /* ---------- 조작 ---------- */
 function liveHTML(){
   const L = liveSet();
-  return `<div class="lv"><canvas id="lvCv" aria-label="경기 화면"></canvas></div>
+  return `<div class="lvp"><canvas id="lvCv" aria-label="경기 화면"></canvas></div>
     <div class="lvbar" id="lvBar">${liveBarHTML(L)}</div>`;
 }
 function liveBarHTML(L){
@@ -518,6 +521,6 @@ document.addEventListener('visibilitychange', () => {
   if(document.hidden){ if(a.suspend) a.suspend(); } else if(LSnd.on() && a.resume) a.resume();
 });
 function liveHandLine(M){
-  const H = M && M.hand; if(!H || (!H.s && !H.f)) return '';
+  const H = M && M.hand; if(!H || M.mode === 'duo' || (!H.s && !H.f)) return '';
   return `<div class="lvsum"><div><span>직접 넣은 골</span><b>${H.g}<small> / ${H.s}</small></b></div><div><span>직접 막은 슛</span><b>${H.sv}<small> / ${H.f}</small></b></div></div>`;
 }

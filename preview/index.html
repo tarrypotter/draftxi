@@ -600,8 +600,8 @@ h3.sub{font-size:14.5px;font-weight:900;letter-spacing:-.02em}
 .mrow .go{position:absolute;right:6px;top:5px;color:var(--dim);font-size:12px;font-weight:900;line-height:1}
 
 /* ---------- 라이브 피치 ---------- */
-.lv{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid #2a5a41;background:#1b5336;aspect-ratio:1.56;position:relative}
-.lv canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.lvp{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid #2a5a41;background:#1b5336;aspect-ratio:1.56;position:relative}
+.lvp canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 .lvbar{display:flex;gap:5px;margin-top:6px}
 .lvbar button{flex:1 1 0;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--sub);white-space:nowrap}
 .lvbar button.on{color:var(--lime);border-color:#3d6a3a}
@@ -1274,6 +1274,7 @@ const MODES = {
   normal:{name:'일반전', ic:'⚔️', coins:[260,110,55], desc:'유럽 5대 리그 클럽과 믹스 팀이 번갈아 상대합니다.'},
   friendly:{name:'친선전', ic:'🤝', coins:[180,80,40], desc:'리그와 난이도를 직접 골라 가볍게 붙습니다.'},
   daily:{name:'오늘의 드래프트', ic:'📅', coins:[600,300,200], desc:''},
+  duo:{name:'둘이서', ic:'👥', coins:[0,0,0], desc:''},
   run:{name:'연승 도전', ic:'🚩', coins:[0,0,0], desc:''},
   invite:{name:'친선전', ic:'⚔️', coins:[180,80,40], desc:'친구가 보낸 임대 스쿼드와 한 판.'},
   ranked:{name:'AI 랭킹전', ic:'🏆', coins:[420,160,80], desc:'레이팅이 오르면 더 센 상대가 기다립니다.'},
@@ -2561,7 +2562,7 @@ function startMatch(mode, opp, opts){
   const lgMode = mode === 'league';
   const ntMode = mode === 'nat' || mode === 'natleg';
   const cupMode = mode === 'cup' || ntMode || lgMode;
-  const burning = burnState().on && mode !== 'daily';
+  const burning = burnState().on && mode !== 'daily' && mode !== 'duo';
   const tacKey = cupMode ? (S[lgMode ? 'leagueTac' : ntMode ? tTacKeyOf(mode) : 'cupTac'] || 'balance') : (S.tactic || 'balance');
   if(cupMode){
     const condSrc = lgMode ? S.leagueCare : ntMode ? tCareGet(mode) : S.cupCare;
@@ -2861,6 +2862,7 @@ function finishMatch(){
   if(M.mode === 'cup' || M.mode === 'nat' || M.mode === 'natleg'){ finishTourMatch(M.mode, M); return; }
   if(M.mode === 'league'){ finishLeagueMatch(M); return; }
   if(M.mode === 'run'){ runFinish(M); return; }
+  if(M.mode === 'duo'){ duoFinish(M); return; }
   settleMatch(M);
   plusAfter(M);
   save(); paintHud();
@@ -3636,6 +3638,7 @@ function render(keepScroll){
   else if(U.tab === 'quest') m.innerHTML = questHTML();
   else if(U.tab === 'grow') m.innerHTML = growHTML();
   else if(U.tab === 'club') m.innerHTML = clubHTML();
+  else if(U.tab === 'duo') m.innerHTML = duoHTML();
   else if(U.tab === 'cup') m.innerHTML = contestSegHTML() + ((U.contest || 'cup') === 'league' ? leagueHTML() : cupHTML());
   else m.innerHTML = rankingHTML();
   m.scrollTop = top;
@@ -3682,6 +3685,11 @@ function introHTML(){
     <span class="dd"><b>${D.md}</b><small>${D.dow}</small></span>
     <span class="dt"><b>오늘의 드래프트</b><small>${D.done ? (D.score ? D.me + ' : ' + D.op + ' · 드래프트 점수 ' + D.score : '완료') : '버프 없이 모두 같은 후보 · 하루 한 번'}</small></span>
     <span class="dg">${D.done ? (S.daily.streak > 1 ? S.daily.streak + '일째' : '완료') : S.draft && S.draft.daily ? '이어서' : '시작'}</span>
+  </button>
+  <button class="daily" data-act="duo-go">
+    <span class="dd duo2"><b>1P</b><b>2P</b></span>
+    <span class="dt"><b>둘이서</b><small>한 화면에서 번갈아 뽑고 바로 붙습니다</small></span>
+    <span class="dg">${S.duo ? '이어서' : '시작'}</span>
   </button>
   </div><div class="cb">
     <div class="grid2">
@@ -4315,9 +4323,9 @@ function paintHalf(){
     <div class="tiny" style="margin-top:5px">전술을 고르면 후반에 바로 적용됩니다 · 지금 ${esc(tacTag(M.tac || S.tactic))}</div>`;
 }
 function renderResult(){
-  const M = U.match, run = M.mode === 'run', daily = M.mode === 'daily';
+  const M = U.match, run = M.mode === 'run', duo = M.mode === 'duo', daily = M.mode === 'daily';
   const res = M.me > M.op ? 'w' : M.me === M.op ? 'd' : 'l';
-  const label = res === 'w' ? '승리' : res === 'd' ? '무승부' : '패배';
+  const label = duo ? (res === 'w' ? '1P 승리' : res === 'd' ? '무승부' : '2P 승리') : res === 'w' ? '승리' : res === 'd' ? '무승부' : '패배';
   const cls = res === 'w' ? 'lime' : res === 'd' ? 'sky' : 'red';
   const reward2 = M.mode === 'ranked'
     ? `<div><span>레이팅</span><b class="${M.ratingDelta >= 0 ? 'up' : 'dn'}">${M.ratingDelta >= 0 ? '+' : ''}${M.ratingDelta} <small>→ ${fmt(S.rank.r)}</small></b></div>`
@@ -4331,7 +4339,7 @@ function renderResult(){
         <div class="rteam"><b>${esc(myName(M))}</b><span>vs</span><b>${esc(M.opp.club)}</b></div>
         ${M.chemi && M.chemi.add ? `<div class="rchem">${M.chemi.label} +${M.chemi.add} · ${esc(M.chemi.club)} ${M.chemi.n}명</div>` : ''}
       </div>
-      ${run ? runResultHTML(M, res) : `<div class="rewards">
+      ${duo ? `<div class="rewards"><div><span>1P</span><b>${S.duoRec.a}승</b></div><div><span>2P</span><b>${S.duoRec.b}승</b></div></div><div class="racts"><button class="btn primary wide" data-act="duo-again">한 판 더</button><button class="btn dark sm wide" data-act="quit-result">나가기</button></div>` : run ? runResultHTML(M, res) : `<div class="rewards">
         <div><span>획득 코인</span><b class="up">+${fmt(M.coins)}</b>${M.burn ? `<small>🔥 버닝 1.5배 +${fmt(M.burnBonus || 0)}</small>` : ''}</div>
         ${reward2}
       </div>

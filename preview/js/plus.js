@@ -4,7 +4,8 @@
    저장은 모두 S 안에 둔다: run, runBest, runs, daily, dex, gl, dexC, ach
    ========================================================================== */
 const noBuf = () => {
-  if(U.match) return U.match.mode === 'daily';
+  if(U.match) return U.match.mode === 'daily' || U.match.mode === 'duo';
+  if(U.tab === 'duo') return true;
   if(U.tab !== 'squad' && U.tab !== 'stadium') return false;
   return !!((S.draft && S.draft.daily) || (S.squad && S.squadInfo && S.squadInfo.daily));
 };
@@ -23,6 +24,8 @@ function plusSani(s){
     const ok = r && FORMS[r.f] && Array.isArray(r.sq) && r.sq.length === 11 && r.sq.every(x => x && okI(x.i)) && r.opp && OPP[r.opp.club];
     if(!ok) s.run = null;
   } else s.run = null;
+  const d = s.duo;
+  if(!(d && FORMS[d.f] && Array.isArray(d.a) && Array.isArray(d.b) && Array.isArray(d.opts) && d.a.concat(d.b, d.opts).every(x => x && okI(x.i)))) s.duo = null;
   return s;
 }
 { const base = sanitize; sanitize = s => plusSani(base(s)); }
@@ -264,7 +267,7 @@ function runHTML(){
   return `<div class="between"><h2 class="title">연승 도전 <em>${R.n}연승</em></h2><div class="pot"><small>상금</small><b>${fmt(R.pot)}</b></div></div>
     ${runPathHTML(R)}
     <div class="duo"><div class="ca">
-      <div class="pitch"><div class="pl-line"></div><div class="pl-circ"></div><div class="pl-box t"></div><div class="pl-box b"></div><div class="pl-arc"></div>${dots}</div>
+      <div class="pitch runpitch"><div class="pl-line"></div><div class="pl-circ"></div><div class="pl-box t"></div><div class="pl-box b"></div><div class="pl-arc"></div>${dots}</div>
       <div class="tags">${adds}${t.chemi.add ? `<span class="tag lime">${esc(t.chemi.club)} ${t.chemi.n}명 +${t.chemi.add}</span>` : ''}${R.dr ? '<span class="tag amber">한 번 더 비기면 끝</span>' : ''}</div>
     </div><div class="cb stack">${body}
       <button class="btn dark wide" data-act="run-bank">${R.pot ? '멈추고 ' + fmt(R.pot) + '코인 받기' : '그만하기'}</button>
@@ -282,6 +285,56 @@ function runResultHTML(M, res){
   return `<div class="rewards"><div><span>${M.newBest ? '최고 기록' : '연승'}</span><b class="up">${R.n}연승</b></div><div><span>상금</span><b class="up">${fmt(R.pot)}</b><small>+${fmt(M.prize)}</small></div></div>
     <div class="sect-h" style="margin-top:12px"><b class="h3">하나를 고르세요</b></div><div class="offers">${R.pick.map(offerHTML).join('')}</div>
     <div class="racts"><button class="btn dark sm wide" data-act="run-bank">멈추고 ${fmt(R.pot)}코인 받기</button></div>`;
+}
+
+/* ---------- 둘이서: 여섯 명을 펼쳐 놓고 번갈아 한 명씩 ---------- */
+function duoOpts(D){
+  const used = D.a.concat(D.b).map(p => p.i);
+  const one = sampleOptions(D.f, D.a.length, used), two = sampleOptions(D.f, D.a.length, used.concat(one.map(o => o.i)));
+  return one.concat(two).slice(0, 6).sort((x, y) => ovrOf(y) - ovrOf(x));
+}
+function duoStart(){
+  U.tab = 'duo';
+  if(!S.duo){ S.duo = {f:pick(FORM_KEYS), a:[], b:[], opts:[], t:0}; S.duo.opts = duoOpts(S.duo); }
+  save(); render();
+}
+function duoPick(k){
+  const D = S.duo, o = D && D.opts[k]; if(!o || o.by != null) return;
+  o.by = D.t; (D.t ? D.b : D.a).push({i:o.i, b:o.b, c:o.c});
+  if(D.a.length !== D.b.length) D.t = 1 - D.t;            /* 같은 자리를 상대가 고를 차례 */
+  else if(D.a.length < 11){ D.t = D.a.length % 2; D.opts = duoOpts(D); }   /* 다음 자리는 먼저 고르는 사람이 바뀐다 */
+  save(); render();
+}
+function duoTeam(D, side){
+  const sq = side ? D.b : D.a, sl = FORMS[D.f];
+  const e = sq.map((inst, k) => { const fit = fitOf(inst, sl[k][0]); return {inst, role:sl[k][0], fit, ovr:ovrOf(inst) - (fit ? 0 : 3), c:inst.c || 0}; });
+  const sy = synergyOf(sq);
+  return {...aggregate(e, sy.add), chemi:sy};
+}
+function duoPlay(){
+  const D = S.duo, a = duoTeam(D, 0), b = duoTeam(D, 1);
+  const roster = a.entries.map(x => ({name:P[x.inst.i][0], role:x.role, ovr:x.ovr}));
+  startMatch('duo', {club:'2P', league:'MIX', base:b.ovr, att:b.att, mid:b.mid, def:b.def, cond:b.cond, f:D.f, xi:b.entries.map(x => [P[x.inst.i][0], x.role])}, {team:a, roster, f:D.f, myName:'1P'});
+}
+function duoFinish(M){
+  M.over = true; M.mvp = pickMVP(M);
+  const r = S.duoRec = S.duoRec || {a:0, b:0, d:0};
+  r[M.me > M.op ? 'a' : M.me < M.op ? 'b' : 'd'] += 1;
+  S.duo = null; save(); renderResult();
+}
+function duoHTML(){
+  const D = S.duo; if(!D) return introHTML();
+  const n = Math.min(10, Math.min(D.a.length, D.b.length)), role = FORMS[D.f][n][0], done = D.b.length === 11 && D.a.length === 11;
+  const side = (sq, k) => { const t = sq.length ? Math.round(sq.reduce((s, p) => s + ovrOf(p), 0) / sq.length) : 0, sy = synergyOf(sq);
+    return `<div class="dside s${k} ${!done && D.t === k ? 'on' : ''}"><small>${k + 1}P</small><b>${t ? t + sy.add : '—'}</b><span>${sy.add ? esc(sy.club) + ' +' + sy.add : sq.length + '명'}</span></div>`; };
+  const dots = (sq, k) => FORMS[D.f].map((s, j) => { const p = sq[j]; return `<div class="mdot ${p ? 'f s' + k : ''}" style="left:${dotX(s[1])}%;top:${s[0] === 'GK' ? 91 : Math.round(5 + s[2] * .9)}%">${p ? ovrOf(p) : ''}<em>${p ? esc(shortNm(P[p.i][0])) : s[0]}</em></div>`; }).join('');
+  const pitch = k => `<div class="mini"><div class="line"></div><div class="circ"></div><div class="box t"></div><div class="box b"></div>${dots(k ? D.b : D.a, k)}</div>`;
+  return `<div class="duovs">${side(D.a, 0)}<i>${done ? 'vs' : role}</i>${side(D.b, 1)}</div>
+    <div class="duopitch">${pitch(0)}${pitch(1)}</div>
+    ${done ? '<button class="btn primary wide big" style="margin-top:14px" data-act="duo-play">경기 시작</button><div class="tiny ct" style="margin-top:9px">찬스가 오면 그 팀 사람이 골대를 누릅니다</div>'
+    : `<div class="picks duop">${D.opts.map((o, k) => { const cd = condOf(o.c), off = !fitOf(o, role), same = (D.t ? D.b : D.a).filter(p => P[p.i][1] === P[o.i][1]).length;
+      return `<button class="pick ${off ? 'off' : ''} ${o.by != null ? 'by s' + o.by : ''}" data-act="duo-pick" data-k="${k}" ${o.by != null ? 'disabled' : ''}><span class="ov"><b>${ovrOf(o)}</b><small>${off ? '임시 ' : ''}${posOf(o.i)}</small></span><span class="pi"><span class="nm">${esc(P[o.i][0])}</span><span class="cl">${esc(P[o.i][1])}${same && o.by == null ? `<em>${same + 1}명째</em>` : ''}</span></span><span class="cd" style="color:${cd.col}">${o.by != null ? (o.by + 1) + 'P' : cd.s}</span></button>`; }).join('')}</div>`}
+    <button class="linkbtn" data-act="duo-quit">그만두기</button>`;
 }
 
 /* ---------- 기록실: 도감 · 득점 · 업적 ---------- */
@@ -441,6 +494,11 @@ function plusAct(act, el){
     case 'run-take': runTake(+el.dataset.k); return true;
     case 'run-bank': if(S.run) openConfirm(S.run.n + '연승에서 멈출까요?', S.run.pot ? '상금 ' + fmt(S.run.pot) + '코인을 받고 11명은 돌아갑니다.' : '11명이 돌아갑니다.', '멈추기', 'run-bank2'); return true;
     case 'run-bank2': { const n = S.run ? S.run.n : 0, g = runEnd(true); go('stadium'); toast(n + '연승 · +' + fmt(g) + '코인'); return true; }
+    case 'duo-go': duoStart(); return true;
+    case 'duo-pick': duoPick(+el.dataset.k); return true;
+    case 'duo-play': duoPlay(); return true;
+    case 'duo-again': U.match = null; S.duo = null; duoStart(); return true;
+    case 'duo-quit': S.duo = null; save(); go('squad'); return true;
     case 'go-club': case 'menu-club': go('club'); return true;
     case 'club-seg': U.clubSeg = el.dataset.k; render(); return true;
     case 'dex-lg': U.dexLg = el.dataset.l; render(); return true;
