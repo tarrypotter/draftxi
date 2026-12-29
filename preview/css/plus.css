@@ -50,7 +50,7 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid var(--lime);outl
 /* 드래프트 */
 .dhead{margin-bottom:9px;align-items:flex-end}.dnow{display:flex;align-items:baseline;gap:9px;margin-top:2px}.dnow b{font-size:25px;letter-spacing:-.04em;line-height:1.1}.dnow span{font-family:var(--mono);color:var(--sub);font-size:13.5px}
 .dsum{text-align:right;line-height:1}.dsum b{font-family:var(--mono);font-size:25px;color:var(--lime);letter-spacing:-.06em}.dsum small{display:block;font-size:11px;color:var(--sub);margin-top:3px}
-.mini{height:clamp(150px,24vh,210px)}.mini .mdot{width:25px;height:25px;font-size:11px;font-family:var(--mono)}
+.mini{height:clamp(140px,20vh,200px)}.mini .mdot{width:25px;height:25px;font-size:11px;font-family:var(--mono)}
 .mini .mdot em{display:none}
 .chemline{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:13px;color:var(--sub)}.chemline i{flex:1;display:flex;gap:3px}.chemline i s{flex:1;height:5px;border-radius:3px;background:#22392c}.chemline i s.on{background:var(--amber)}.chemline.on b,.chemline.on span{color:var(--lime)}.chemline.on i s.on{background:var(--lime)}
 .picks{grid-template-columns:1fr;gap:6px;margin-top:10px}

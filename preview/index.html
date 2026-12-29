@@ -3702,7 +3702,7 @@ function draftHTML(){
   const role = FORMS[f][slotIdx][0];
   const dots = FORMS[f].map((s,k)=>{
     const p = picks[k];
-    return `<div class="mdot ${p ? 'f' : (k === slotIdx ? 'n' : '')}" style="left:${dotX(s[1])}%;top:${dotY(s[2])}%">${p ? ovrOf(p) : (k === slotIdx ? s[0] : '')}<em>${p ? esc(shortNm(P[p.i][0])) : s[0]}</em></div>`;
+    return `<div class="mdot ${p ? 'f' : (k === slotIdx ? 'n' : '')}" style="left:${dotX(s[1])}%;top:${s[0] === 'GK' ? 91 : Math.round(5 + s[2] * .9)}%">${p ? ovrOf(p) : (k === slotIdx ? s[0] : '')}<em>${p ? esc(shortNm(P[p.i][0])) : s[0]}</em></div>`;
   }).join('');
   const sy = synergyOf(picks);
   const cards = d.opts.map((o, k) => optionHTML(o, role, k)).join('');
