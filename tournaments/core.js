@@ -414,7 +414,7 @@ function openTourHistory(which){
   const total = kinds.reduce((s, k) => s + tCups(k).length, 0);
   $('#sheet').innerHTML = `<div class="grab"></div>
     <div class="eyebrow">TROPHY ROOM · ${kinds.length === 1 ? esc(tmeta(kinds[0]).eye) : 'ALL CONTESTS'}</div>
-    <div style="font-size:16px;font-weight:900;letter-spacing:-.03em;margin-top:3px">우승 트로피 ${total}개</div>
+    <div style="font-size:17px;font-weight:900;letter-spacing:-.03em;margin-top:3px">우승 트로피 ${total}개</div>
     <div class="muted" style="margin-top:5px">90분 무승부는 승부차기로 결판납니다. 국대전은 클럽 버프 없이 고정 OVR로 치릅니다.</div>
     ${body}
     <button class="btn dark wide" style="margin-top:14px" data-act="close-sheet">닫기</button>`;
@@ -613,12 +613,11 @@ function openMenuSheet(){
   const natSub = natT && !natT.done ? natT.size + '강 대회 · ' + tourRoundNames('nat', natT.size)[natT.round] + ' 진행 중' : (natC ? '우승 ' + natC + '회 · 현역 32개국' : '현역 국가대표 32개국');
   const nlgSub = nlgT && !nlgT.done ? nlgT.size + '강 대회 · ' + tourRoundNames('natleg', nlgT.size)[nlgT.round] + ' 진행 중' : (nlgC ? '우승 ' + nlgC + '회 · 전설 32개국' : '역대 전설 국가대표 32개국');
   $('#sheet').innerHTML = `<div class="grab"></div>
-    <div class="eyebrow">MENU</div>
-    <div style="font-size:16px;font-weight:900;letter-spacing:-.03em;margin-top:3px">전체 메뉴</div>
-    <div class="muted" style="margin-top:5px">버프·퀘스트·랭킹·트로피 기록·백업은 여기서 엽니다.</div>
+    <div style="font-size:17px;font-weight:900;letter-spacing:-.03em;margin-top:3px">전체 메뉴</div>
     <div class="mrows">
       <button class="mrow" data-act="menu-upgrade"><span class="mi">⚡</span><span class="mt"><b>버프 강화</b><span>포지션 · 팀컬러 · 선수별 Lv</span></span><span class="go">›</span></button>
       <button class="mrow" data-act="menu-quest"><span class="mi">📋</span><span class="mt"><b>퀘스트</b><span>일일 · 주간 · 도전 과제</span></span>${n ? `<span class="mb">${n > 9 ? '9+' : n}</span>` : '<span class="go">›</span>'}</button>
+      <button class="mrow" data-act="menu-club"><span class="mi">⭐</span><span class="mt"><b>기록실</b><span>도감 ${dexCount()}/${P.length} · 득점 순위 · 업적</span></span>${clubClaims() ? `<span class="mb">${clubClaims()}</span>` : '<span class="go">›</span>'}</button>
       <button class="mrow" data-act="menu-ranking"><span class="mi">🏅</span><span class="mt"><b>랭킹 · 전적</b><span>11대11 랭킹 · 1대1 · 공유</span></span><span class="go">›</span></button>
       <button class="mrow" data-act="menu-cup"><span class="mi">🏆</span><span class="mt"><b>레전드 컵</b><span>${cups ? '우승 ' + cups + '회 · ' + CUP_T.length + '팀 토너먼트' : CUP_T.length + '팀 시즌 클래식 토너먼트'}</span></span><span class="go">›</span></button>
       <button class="mrow" data-act="menu-league"><span class="mi">⚽</span><span class="mt"><b>26/27 리그</b><span>${esc(lgSub)}</span></span><span class="go">›</span></button>

@@ -521,7 +521,7 @@ function openLeagueHistory(){
   const under = cups.filter(x => x.under).length, aw = S.leagueAwards || [];
   $('#sheet').innerHTML = `<div class="grab"></div>
     <div class="eyebrow">26/27 LEAGUE · TROPHY</div>
-    <div style="font-size:16px;font-weight:900;letter-spacing:-.03em;margin-top:3px">리그 우승 ${cups.length}회${under ? ' · 언더독 ' + under + '회 🐴' : ''}</div>
+    <div style="font-size:17px;font-weight:900;letter-spacing:-.03em;margin-top:3px">리그 우승 ${cups.length}회${under ? ' · 언더독 ' + under + '회 🐴' : ''}</div>
     <div class="muted" style="margin-top:5px">시즌 ${rec.n}회 · ${rec.w}승 ${rec.d}무 ${rec.l}패. 5대 리그 실제 순위전 기록입니다.</div>
     <div class="stack" style="margin-top:12px">${cups.length ? cups.map(lgTrophyRow).join('') : '<div class="tiny">아직 리그 우승 기록이 없습니다. 26/27 리그에 도전해 보세요.</div>'}</div>
     <div class="sect-h" style="margin-top:14px"><div class="eyebrow g">시즌 어워드</div><div class="tiny">${aw.length}회 수상</div></div>
@@ -594,7 +594,7 @@ function lgSeasonHTML(){
   const big = t ? lgBigMatch(L, oppClub) : null;
   const magic = lgMagic(L);
   return `<div class="eyebrow">26/27 ${esc(LG[L.lg] || L.lg)} · R${L.r + 1}/${N}</div>
-    <h2 class="title">${esc(my)} <span class="mono" style="font-size:13px;color:var(--dim)">${lgStarted(L) ? pos + '위' : '개막'}</span></h2>
+    <h2 class="title">${esc(my)} <span class="mono" style="font-size:14.5px;color:var(--dim)">${lgStarted(L) ? pos + '위' : '개막'}</span></h2>
     <div class="tiny" style="margin-top:3px">OVR ${lgOvr(my) + lgJokerDelta(my)} · 고정 전력 · 코인 버프 없음${lgIsUnderdog(my) ? ' · 🐴 언더독 도전' : ''}${L.joker && L.joker.stage === 'picked' ? ' · 🃏 조커 합류' : ''}</div>
     ${magic ? (magic.kind === 'champ'
       ? `<div class="magic champ">🏆 우승 확정! · 남은 경기 결과와 상관없이 정상입니다</div>`
