@@ -1154,7 +1154,7 @@ button.pill:active{transform:scale(.93)}
 .cuplist .cupcard .tx span{font-size:10px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cuplist .cupcard .ov{font-size:13px;margin-top:2px}
 </style>
-<link rel="stylesheet" href="css/plus.css?v=30">
+<link rel="stylesheet" href="css/plus.css?v=31">
 </head>
 <body>
 <div class="app" id="app">
@@ -5205,14 +5205,14 @@ if(window.visualViewport){
   window.visualViewport.addEventListener('scroll', fitApp);
 }
 </script>
-<script src="tournaments/core.js?v=30"></script>
-<script src="tournaments/legend-cup.js?v=30"></script>
-<script src="tournaments/nat-2627.js?v=30"></script>
-<script src="tournaments/nat-legend.js?v=30"></script>
-<script src="tournaments/league-2627.js?v=30"></script>
-<script src="js/live.js?v=30"></script>
-<script src="js/plus.js?v=30"></script>
-<script src="js/boot.js?v=30"></script>
+<script src="tournaments/core.js?v=31"></script>
+<script src="tournaments/legend-cup.js?v=31"></script>
+<script src="tournaments/nat-2627.js?v=31"></script>
+<script src="tournaments/nat-legend.js?v=31"></script>
+<script src="tournaments/league-2627.js?v=31"></script>
+<script src="js/live.js?v=31"></script>
+<script src="js/plus.js?v=31"></script>
+<script src="js/boot.js?v=31"></script>
 <!-- TW HUB에서 열었을 때: 허브로 돌아가는 닫기 버튼 (?from=tw-hub) -->
 <style>.twhub-back{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));z-index:2147483647;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(15,17,21,.74);color:#fff;font:700 17px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.35)}.twhub-back:focus-visible{outline:3px solid #ff6a2c;outline-offset:3px}.twhub-back:active{transform:scale(.94)}</style>
 <script>/* TW HUB ?from=tw-hub → 닫기 (허브 안이면 부모에게 닫기 요청, 새 창이면 허브로 이동) */ (function(){try{ if(!/[?&]from=tw-hub/.test(location.search)) return; if(window.self!==window.top) return; /* 허브 뷰어(iframe) 안에서는 허브 상단 바의 X만 남긴다 */ var b=document.createElement('button'); b.type='button'; b.className='twhub-back'; b.textContent='✕'; b.setAttribute('aria-label','닫기'); b.title='TW HUB로 돌아가기'; b.onclick=function(){ try{ if(window.parent&&window.parent!==window){ window.parent.postMessage({type:'twhub-close'},'*'); return; } }catch(e){} location.replace('https://tarrypotter.github.io/mypage/'); }; document.body.appendChild(b); }catch(e){}})();</script>

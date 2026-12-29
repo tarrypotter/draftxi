@@ -5,7 +5,7 @@
 .app{max-width:none}
 .bar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 main{padding:12px max(14px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
-main>*{max-width:560px;margin-left:auto;margin-right:auto}
+main>*{max-width:560px;margin-left:auto!important;margin-right:auto!important}
 main.duel>*{width:100%}
 .pill{height:32px;font-size:13px;padding:0 9px}.pill.fire{width:32px;height:32px}.pill.fire .ic{font-size:15px;filter:none}.pill.tk .ic{font-size:14px;color:var(--amber)}
 .pill.fire{color:var(--sub)}.pill.fire.on{color:#ff9a63}.pill.code{display:none}
@@ -150,3 +150,4 @@ b.up,b.dn{height:auto;min-width:0;padding:0;background:none;border:0;display:blo
 @media (max-width:639px){.runduo{display:flex;flex-direction:column}.runduo>.cb{order:-1}.runduo>.ca{margin-top:14px}.runpitch{height:300px}}
 @media (min-width:640px) and (max-height:520px){.mt .lvp{width:min(100%,calc((var(--app-h,100vh) - 192px)*1.56));margin:4px auto 0}.mt .board{padding:8px 10px}.mt .sc b{font-size:28px}.mt .tm .o{display:none}.runpitch{height:calc(var(--app-h,100vh) - 170px);min-height:230px}}
 body{word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:640px){.segwrap{margin-top:0;padding-left:0;padding-right:0}}
