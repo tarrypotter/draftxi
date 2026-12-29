@@ -17,7 +17,7 @@ main.duel>*{width:100%}
 .tag{height:21px;padding:0 7px;border-radius:6px}.modegrid .mode .rw .tag{height:18px}
 .tab{font-size:11px;gap:3px}.tab svg{width:21px;height:21px}.tab .badge{font-size:10.5px;min-width:17px;height:17px}
 .skrow .chip{height:34px;font-size:12.5px}.skrow .lb{width:58px}
-.title{margin:2px 0 12px!important;font-size:23px!important}.title em{font-style:normal;color:var(--lime);font-size:17px;margin-left:6px}
+.title{margin-top:2px!important;margin-bottom:12px!important;font-size:23px!important}.title em{font-style:normal;color:var(--lime);font-size:17px;margin-left:6px}
 .sht{font-size:19px;font-weight:900;letter-spacing:-.03em;margin-bottom:4px}
 .h3{font-size:15px;font-weight:900}
 .toast{white-space:normal;text-align:center;max-width:86%;width:max-content;font-size:14px;padding:11px 16px;border-radius:13px}
@@ -120,7 +120,7 @@ b.up,b.dn{height:auto;min-width:0;padding:0;background:none;border:0;display:blo
 .sheet{padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
 
 /* 넓은 화면: 메뉴는 왼쪽, 내용은 두 칸 */
-@media (min-width:700px){
+@media (min-width:640px){
   :root{--navw:84px}
   .app{display:grid;grid-template-columns:var(--navw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .bar{grid-column:1/-1;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -143,7 +143,7 @@ b.up,b.dn{height:auto;min-width:0;padding:0;background:none;border:0;display:blo
   .ticker{max-height:calc(var(--app-h,100vh) - 170px);overflow:hidden}
   main.duel>*{max-width:620px}
 }
-@media (min-width:700px){.duopitch .mini{height:min(44vh,400px)}.duopitch .mdot{width:32px;height:32px;font-size:12.5px}.duopitch .mdot em{font-size:11.5px}.duop{grid-template-columns:1fr 1fr}}
+@media (min-width:640px){.duopitch .mini{height:min(44vh,400px)}.duopitch .mdot{width:32px;height:32px;font-size:12.5px}.duopitch .mdot em{font-size:11.5px}.duop{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){:root{--navw:104px}.tab{font-size:12.5px;flex-basis:66px}.tab svg{width:24px;height:24px}.flow{columns:3}main[data-v=ranking] .flow{columns:2}}
-@media (min-width:700px) and (max-height:520px){.tab{flex-basis:52px}.tabs{padding-top:6px}.mini{height:calc(var(--app-h,100vh) - 170px);min-height:210px}.mini .mdot{width:27px;height:27px;font-size:11px}.mini .mdot em{font-size:10.5px;margin-top:1px}.pitch{height:330px}.duo>.ca{position:static}.bar{padding-top:4px;padding-bottom:4px}}
+@media (min-width:640px) and (max-height:520px){.tab{flex-basis:52px}.tabs{padding-top:6px}.mini{height:calc(var(--app-h,100vh) - 170px);min-height:210px}.mini .mdot{width:27px;height:27px;font-size:11px}.mini .mdot em{font-size:10.5px;margin-top:1px}.pitch{height:330px}.duo>.ca{position:static}.bar{padding-top:4px;padding-bottom:4px}}
 @media (max-width:359px){.pick{gap:8px;padding:8px 10px 8px 6px}.season{display:none}.dacts .chip{padding:0 8px;font-size:12.5px}}
