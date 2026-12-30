@@ -1,5 +1,5 @@
 /* DRAFT XI · 화면은 네트워크 먼저, 끊기면 저장해 둔 것. 버전을 올리면 새로 받는다 */
-const VERSION = 'draftxi-v3.1.0';
+const VERSION = 'draftxi-v3.1.1';
 const CORE = ['./', 'index.html', 'css/plus.css?v=31', 'js/live.js?v=31', 'js/plus.js?v=31', 'js/boot.js?v=31',
   'tournaments/core.js?v=31', 'tournaments/legend-cup.js?v=31', 'tournaments/nat-2627.js?v=31', 'tournaments/nat-legend.js?v=31', 'tournaments/league-2627.js?v=31',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
